@@ -1,0 +1,185 @@
+
+import 'package:flutter/material.dart';
+import 'package:recipe_explorer/models/meal.dart';
+import 'package:recipe_explorer/services/meal_service.dart';
+import 'package:recipe_explorer/screens/meal_detail_screen.dart';
+
+class SearchScreen extends StatefulWidget {
+  const SearchScreen({super.key});
+
+  @override
+  State<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends State<SearchScreen> {
+  final MealService mealService = MealService();
+
+  final TextEditingController searchController =
+      TextEditingController();
+
+  List<Meal> searchResults = [];
+
+  bool isLoading = false;
+  bool hasSearched = false;
+  String? errorMessage;
+
+  Future<void> searchRecipes(String query) async {
+    if (query.trim().isEmpty) {
+      setState(() {
+        searchResults = [];
+        hasSearched = false;
+        errorMessage = null;
+      });
+      return;
+    }
+
+    setState(() {
+      isLoading = true;
+      hasSearched = true;
+      errorMessage = null;
+    });
+
+    try {
+      final results = await mealService.searchMeals(query.trim());
+
+      if (!mounted) return;
+
+      setState(() {
+        searchResults = results;
+        isLoading = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() {
+        isLoading = false;
+        errorMessage = 'Something went wrong. Please try again.';
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Search Recipes'),
+        backgroundColor: Colors.orange,
+        foregroundColor: Colors.white,
+      ),
+
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: TextField(
+              controller: searchController,
+              onSubmitted: searchRecipes,
+              decoration: InputDecoration(
+                hintText: 'Search for a recipe...',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () {
+                    searchController.clear();
+                    searchRecipes('');
+                  },
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ),
+
+          Expanded(
+            child: Builder(
+              builder: (context) {
+                if (isLoading) {
+                  return const Center(
+                    child: CircularProgressIndicator(),
+                  );
+                }
+
+                if (errorMessage != null) {
+                  return Center(
+                    child: Text(errorMessage!),
+                  );
+                }
+
+                if (!hasSearched) {
+                  return const Center(
+                    child: Text('Search for your favorite recipes.'),
+                  );
+                }
+
+                if (searchResults.isEmpty) {
+                  return const Center(
+                    child: Text('No recipes found.'),
+                  );
+                }
+
+                return GridView.builder(
+                  padding: const EdgeInsets.all(12),
+                  itemCount: searchResults.length,
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: 0.8,
+                  ),
+                  itemBuilder: (context, index) {
+                    final meal = searchResults[index];
+
+                    return Card(
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => MealDetailScreen(
+                                mealId: meal.id,
+                              ),
+                            ),
+                          );
+                        },
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: Image.network(
+                                meal.image,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: Text(
+                                meal.name,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

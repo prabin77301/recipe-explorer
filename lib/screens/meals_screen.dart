@@ -1,15 +1,12 @@
-
 import 'package:flutter/material.dart';
 import 'package:recipe_explorer/models/meal.dart';
 import 'package:recipe_explorer/services/meal_service.dart';
+import 'package:recipe_explorer/screens/meal_detail_screen.dart';
 
 class MealsScreen extends StatefulWidget {
   final String category;
 
-  const MealsScreen({
-    super.key,
-    required this.category,
-  });
+  const MealsScreen({super.key, required this.category});
 
   @override
   State<MealsScreen> createState() => _MealsScreenState();
@@ -39,30 +36,23 @@ class _MealsScreenState extends State<MealsScreen> {
         future: meals,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (snapshot.hasError) {
-            return const Center(
-              child: Text('Failed to load recipes.'),
-            );
+            return const Center(child: Text('Failed to load recipes.'));
           }
 
           final mealList = snapshot.data ?? [];
 
           if (mealList.isEmpty) {
-            return const Center(
-              child: Text('No recipes found.'),
-            );
+            return const Center(child: Text('No recipes found.'));
           }
 
           return GridView.builder(
             padding: const EdgeInsets.all(12),
             itemCount: mealList.length,
-            gridDelegate:
-                const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
@@ -73,26 +63,34 @@ class _MealsScreenState extends State<MealsScreen> {
 
               return Card(
                 clipBehavior: Clip.antiAlias,
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Image.network(
-                        meal.image,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
+                child: InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => MealDetailScreen(mealId: meal.id),
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Text(
-                        meal.name,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
+                    );
+                  },
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Image.network(
+                          meal.image,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
                         ),
                       ),
-                    ),
-                  ],
+                      Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Text(
+                          meal.name,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               );
             },
