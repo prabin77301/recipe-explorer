@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:recipe_explorer/models/meal.dart';
 import 'package:recipe_explorer/services/meal_service.dart';
@@ -6,7 +7,10 @@ import 'package:recipe_explorer/screens/meal_detail_screen.dart';
 class MealsScreen extends StatefulWidget {
   final String category;
 
-  const MealsScreen({super.key, required this.category});
+  const MealsScreen({
+    super.key,
+    required this.category,
+  });
 
   @override
   State<MealsScreen> createState() => _MealsScreenState();
@@ -20,8 +24,14 @@ class _MealsScreenState extends State<MealsScreen> {
   @override
   void initState() {
     super.initState();
-
     meals = mealService.getMealsByCategory(widget.category);
+  }
+
+  // Request the category's meals again if loading fails.
+  void reloadMeals() {
+    setState(() {
+      meals = mealService.getMealsByCategory(widget.category);
+    });
   }
 
   @override
@@ -35,20 +45,47 @@ class _MealsScreenState extends State<MealsScreen> {
       body: FutureBuilder<List<Meal>>(
         future: meals,
         builder: (context, snapshot) {
+          // Loading state
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
           }
 
+          // Error state with Retry button
           if (snapshot.hasError) {
-            return const Center(child: Text('Failed to load recipes.'));
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.error_outline,
+                    size: 55,
+                    color: Colors.red,
+                  ),
+                  const SizedBox(height: 12),
+                  const Text('Failed to load recipes.'),
+                  const SizedBox(height: 12),
+                  ElevatedButton(
+                    onPressed: reloadMeals,
+                    child: const Text('Try Again'),
+                  ),
+                ],
+              ),
+            );
           }
 
+          // Get the API data
           final mealList = snapshot.data ?? [];
 
+          // Empty state
           if (mealList.isEmpty) {
-            return const Center(child: Text('No recipes found.'));
+            return const Center(
+              child: Text('No recipes found.'),
+            );
           }
 
+          // Display recipes
           return GridView.builder(
             padding: const EdgeInsets.all(12),
             itemCount: mealList.length,
@@ -68,7 +105,9 @@ class _MealsScreenState extends State<MealsScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => MealDetailScreen(mealId: meal.id),
+                        builder: (context) => MealDetailScreen(
+                          mealId: meal.id,
+                        ),
                       ),
                     );
                   },
@@ -86,7 +125,9 @@ class _MealsScreenState extends State<MealsScreen> {
                         child: Text(
                           meal.name,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ],

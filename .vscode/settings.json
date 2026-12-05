@@ -1,3 +1,4 @@
 {
-    "gitdoc.enabled": true
+    "gitdoc.enabled": true,
+    "cmake.sourceDirectory": "D:/receipe explore/recipe_explorer/windows"
 }

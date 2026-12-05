@@ -72,7 +72,6 @@ class _SearchScreenState extends State<SearchScreen> {
         backgroundColor: Colors.orange,
         foregroundColor: Colors.white,
       ),
-
       body: Column(
         children: [
           Padding(
@@ -96,7 +95,6 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ),
-
           Expanded(
             child: Builder(
               builder: (context) {
@@ -108,7 +106,28 @@ class _SearchScreenState extends State<SearchScreen> {
 
                 if (errorMessage != null) {
                   return Center(
-                    child: Text(errorMessage!),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.error_outline,
+                          size: 55,
+                          color: Colors.red,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          errorMessage!,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 12),
+                        ElevatedButton(
+                          onPressed: () {
+                            searchRecipes(searchController.text);
+                          },
+                          child: const Text('Try Again'),
+                        ),
+                      ],
+                    ),
                   );
                 }
 

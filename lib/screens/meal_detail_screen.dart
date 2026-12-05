@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:recipe_explorer/models/meal.dart';
 import 'package:recipe_explorer/services/meal_service.dart';
@@ -31,6 +30,13 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
     mealDetails = mealService.getMealDetails(widget.mealId);
     loadFavoriteStatus();
+  }
+
+  // Load the recipe details again when Retry is pressed.
+  void reloadMealDetails() {
+    setState(() {
+      mealDetails = mealService.getMealDetails(widget.mealId);
+    });
   }
 
   // Check whether this recipe is already saved.
@@ -98,8 +104,24 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           }
 
           if (snapshot.hasError) {
-            return const Center(
-              child: Text('Failed to load recipe details.'),
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.error_outline,
+                    size: 48,
+                    color: Colors.red,
+                  ),
+                  const SizedBox(height: 12),
+                  const Text('Failed to load recipe details.'),
+                  const SizedBox(height: 12),
+                  ElevatedButton(
+                    onPressed: reloadMealDetails,
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
             );
           }
 

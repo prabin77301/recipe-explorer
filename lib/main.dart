@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:recipe_explorer/screens/home_screen.dart';
 import 'package:recipe_explorer/screens/search_screen.dart';
 import 'package:recipe_explorer/screens/favorites_screen.dart';
+import 'package:recipe_explorer/screens/about_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -39,6 +40,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     const HomeScreen(),
     const SearchScreen(),
     const FavoritesScreen(),
+    const AboutScreen(),
   ];
 
   @override
@@ -66,6 +68,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.favorite),
             label: 'Favorites',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.info_outline),
+            label: 'About',
           ),
         ],
       ),
