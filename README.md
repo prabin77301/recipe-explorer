@@ -1,18 +1,122 @@
-# recipe_explorer
+\# Recipe Explorer 🍽️
 
-A new Flutter project.
 
-## Getting Started
 
-This project is a starting point for a Flutter application.
+A Flutter-based recipe discovery application developed as a university final project using TheMealDB API.
 
-A few resources to get you started if this is your first Flutter project:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-receipe explore is my flutter university final project
+\## Project Description
+
+
+
+Recipe Explorer allows users to explore food recipes, browse meal categories, search for meals, view detailed recipe information, and save their favorite recipes.
+
+
+
+\## Features
+
+
+
+\- Browse food categories.
+
+\- Explore meals by category.
+
+\- View recipe details, ingredients, and cooking instructions.
+
+\- Search for meals by name.
+
+\- Add and remove favorite recipes.
+
+\- Save favorites locally using SharedPreferences.
+
+\- Loading indicators and error messages with Retry functionality.
+
+\- About screen with student information.
+
+
+
+\## Technologies Used
+
+
+
+\- Flutter
+
+\- Dart
+
+\- TheMealDB API
+
+\- HTTP package
+
+\- SharedPreferences
+
+
+
+\## API
+
+
+
+This project uses TheMealDB API:
+
+
+
+https://www.themealdb.com/api.php
+
+
+
+\## Installation and Setup
+
+
+
+1\. Clone the repository:
+
+
+
+&#x20;  `git clone https://github.com/prabin77301/recipe-explorer.git`
+
+
+
+2\. Open the project folder:
+
+
+
+&#x20;  `cd recipe-explorer`
+
+
+
+3\. Install dependencies:
+
+
+
+&#x20;  `flutter pub get`
+
+
+
+4\. Run the application:
+
+
+
+&#x20;  `flutter run`
+
+
+
+\## Student Information
+
+
+
+\- \*\*Name:\*\* Bhusal Prabin
+
+\- \*\*Student ID:\*\* 2024891036
+
+\- \*\*Department:\*\* Global IT Engineering
+
+\- \*\*University:\*\* Kyungsung University
+
+
+
+\## Purpose
+
+
+
+This application was developed for the Mobile App Design course as a university final project.
+
