@@ -18,7 +18,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-
     categories = mealService.getCategories();
   }
 
@@ -41,44 +40,45 @@ class _HomeScreenState extends State<HomeScreen> {
         foregroundColor: Colors.white,
         centerTitle: true,
       ),
-
       body: Padding(
         padding: const EdgeInsets.all(16),
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-
           children: [
             const Text(
               'Find Your Favorite Recipes',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-
             const SizedBox(height: 8),
-
             const Text(
               'Explore delicious meals from around the world.',
-              style: TextStyle(fontSize: 14, color: Colors.grey),
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.grey,
+              ),
             ),
-
             const SizedBox(height: 24),
-
             const Text(
               'Food Categories',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-
             const SizedBox(height: 16),
-
             Expanded(
               child: FutureBuilder<List<Category>>(
                 future: categories,
-
                 builder: (context, snapshot) {
                   // Loading state
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const Center(
-                      child: CircularProgressIndicator(color: Colors.orange),
+                      child: CircularProgressIndicator(
+                        color: Colors.orange,
+                      ),
                     );
                   }
 
@@ -93,9 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             size: 55,
                             color: Colors.red,
                           ),
-
                           const SizedBox(height: 12),
-
                           const Text(
                             'Something went wrong!',
                             style: TextStyle(
@@ -103,16 +101,12 @@ class _HomeScreenState extends State<HomeScreen> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-
                           const SizedBox(height: 8),
-
                           const Text(
                             'Please check your internet connection.',
                             textAlign: TextAlign.center,
                           ),
-
                           const SizedBox(height: 16),
-
                           ElevatedButton(
                             onPressed: reloadCategories,
                             child: const Text('Try Again'),
@@ -127,25 +121,23 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // Empty state
                   if (categoryList.isEmpty) {
-                    return const Center(child: Text('No categories found.'));
+                    return const Center(
+                      child: Text('No categories found.'),
+                    );
                   }
 
                   // Display categories
                   return GridView.builder(
                     itemCount: categoryList.length,
-
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 0.85,
-                        ),
-
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 12,
+                      mainAxisSpacing: 12,
+                      childAspectRatio: 0.85,
+                    ),
                     itemBuilder: (context, index) {
                       final category = categoryList[index];
-                      debugPrint('Category: ${category.name}');
-                      debugPrint('Image URL: ${category.image}');
 
                       return Card(
                         elevation: 3,
@@ -155,8 +147,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                    MealsScreen(category: category.name),
+                                builder: (context) => MealsScreen(
+                                  category: category.name,
+                                ),
                               ),
                             );
                           },
@@ -167,8 +160,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                 child: Image.network(
                                   category.image,
                                   fit: BoxFit.cover,
-                                  loadingBuilder: (context, child, progress) {
-                                    if (progress == null) return child;
+                                  loadingBuilder:
+                                      (context, child, loadingProgress) {
+                                    if (loadingProgress == null) {
+                                      return child;
+                                    }
+
                                     return const Center(
                                       child: CircularProgressIndicator(),
                                     );

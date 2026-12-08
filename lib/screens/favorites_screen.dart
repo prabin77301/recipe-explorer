@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:recipe_explorer/models/meal.dart';
 import 'package:recipe_explorer/services/meal_service.dart';
@@ -61,12 +60,14 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       body: FutureBuilder<List<Meal>>(
         future: favoriteMeals,
         builder: (context, snapshot) {
+          // Loading state
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(
               child: CircularProgressIndicator(),
             );
           }
 
+          // Error state with Retry button
           if (snapshot.hasError) {
             return Center(
               child: Column(
@@ -89,6 +90,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
           final meals = snapshot.data ?? [];
 
+          // Empty state
           if (meals.isEmpty) {
             return const Center(
               child: Column(
@@ -111,6 +113,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             );
           }
 
+          // Display saved recipes
           return GridView.builder(
             padding: const EdgeInsets.all(12),
             itemCount: meals.length,
@@ -136,8 +139,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  MealDetailScreen(mealId: meal.id),
+                              builder: (context) => MealDetailScreen(
+                                mealId: meal.id,
+                              ),
                             ),
                           ).then((_) => refreshFavorites());
                         },
@@ -145,6 +149,24 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           meal.image,
                           fit: BoxFit.cover,
                           width: double.infinity,
+                          loadingBuilder: (context, child, loadingProgress) {
+                            if (loadingProgress == null) {
+                              return child;
+                            }
+
+                            return const Center(
+                              child: CircularProgressIndicator(),
+                            );
+                          },
+                          errorBuilder: (context, error, stackTrace) {
+                            return const Center(
+                              child: Icon(
+                                Icons.image_not_supported,
+                                size: 40,
+                                color: Colors.grey,
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ),
