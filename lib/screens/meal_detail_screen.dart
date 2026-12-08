@@ -6,10 +6,7 @@ import 'package:recipe_explorer/services/favorite_service.dart';
 class MealDetailScreen extends StatefulWidget {
   final String mealId;
 
-  const MealDetailScreen({
-    super.key,
-    required this.mealId,
-  });
+  const MealDetailScreen({super.key, required this.mealId});
 
   @override
   State<MealDetailScreen> createState() => _MealDetailScreenState();
@@ -68,9 +65,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          isFavorite
-              ? 'Added to Favorites!'
-              : 'Removed from Favorites!',
+          isFavorite ? 'Added to Favorites!' : 'Removed from Favorites!',
         ),
         duration: const Duration(seconds: 2),
       ),
@@ -87,9 +82,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
         actions: [
           IconButton(
             onPressed: isFavoriteLoaded ? toggleFavorite : null,
-            icon: Icon(
-              isFavorite ? Icons.favorite : Icons.favorite_border,
-            ),
+            icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
             tooltip: 'Add to Favorites',
           ),
         ],
@@ -98,9 +91,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
         future: mealDetails,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (snapshot.hasError) {
@@ -108,11 +99,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
-                    Icons.error_outline,
-                    size: 48,
-                    color: Colors.red,
-                  ),
+                  const Icon(Icons.error_outline, size: 48, color: Colors.red),
                   const SizedBox(height: 12),
                   const Text('Failed to load recipe details.'),
                   const SizedBox(height: 12),
@@ -128,9 +115,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           final meal = snapshot.data;
 
           if (meal == null) {
-            return const Center(
-              child: Text('Recipe not found.'),
-            );
+            return const Center(child: Text('Recipe not found.'));
           }
 
           return ListView(
@@ -143,6 +128,28 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                   width: double.infinity,
                   height: 220,
                   fit: BoxFit.cover,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) {
+                      return child;
+                    }
+
+                    return const SizedBox(
+                      height: 220,
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  },
+                  errorBuilder: (context, error, stackTrace) {
+                    return const SizedBox(
+                      height: 220,
+                      child: Center(
+                        child: Icon(
+                          Icons.image_not_supported,
+                          size: 50,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
 
@@ -165,10 +172,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
               const Text(
                 'Ingredients',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 8),
@@ -184,10 +188,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
               const Text(
                 'Instructions',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 8),
