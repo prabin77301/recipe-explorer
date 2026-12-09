@@ -54,7 +54,8 @@ Recipe Explorer allows users to explore food recipes, browse meal categories, se
 
 \## API
 
-
+### Optional Extensions Implemented
+- Random Meal button that fetches and opens a random recipe.
 
 This project uses TheMealDB API:
 
