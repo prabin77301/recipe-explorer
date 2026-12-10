@@ -171,7 +171,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               const SizedBox(height: 20),
 
               const Text(
-                'Ingredients',
+                'Ingredients- TEST',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
 
@@ -179,15 +179,29 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
               ...meal.ingredients.map(
                 (ingredient) => Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Text('• $ingredient'),
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.check_circle_outline,
+                        color: Colors.green,
+                        size: 20,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          ingredient,
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-
               const SizedBox(height: 20),
-
               const Text(
-                'Instructions',
+                'Instructions- TEST',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
 
