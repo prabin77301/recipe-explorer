@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:recipe_explorer/models/category.dart';
 import 'package:recipe_explorer/services/meal_service.dart';
 import 'package:recipe_explorer/screens/meals_screen.dart';
+import 'package:recipe_explorer/screens/meal_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -26,6 +27,32 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       categories = mealService.getCategories();
     });
+  }
+
+  // Fetch a random recipe and open its detail page.
+  Future<void> openRandomMeal() async {
+    try {
+      final meal = await mealService.getRandomMeal();
+
+      if (!mounted) return;
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => MealDetailScreen(mealId: meal.id),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Could not load a random recipe. Please try again.',
+          ),
+        ),
+      );
+    }
   }
 
   @override
@@ -61,6 +88,23 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SizedBox(height: 24),
+
+            // Random Meal bonus feature.
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: openRandomMeal,
+                icon: const Icon(Icons.shuffle),
+                label: const Text('Random Meal'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.orange,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 24),
             const Text(
               'Food Categories',
               style: TextStyle(
@@ -73,7 +117,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: FutureBuilder<List<Category>>(
                 future: categories,
                 builder: (context, snapshot) {
-                  // Loading state
+                  // Loading state.
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const Center(
                       child: CircularProgressIndicator(
@@ -82,7 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     );
                   }
 
-                  // Error state
+                  // Error state.
                   if (snapshot.hasError) {
                     return Center(
                       child: Column(
@@ -116,17 +160,17 @@ class _HomeScreenState extends State<HomeScreen> {
                     );
                   }
 
-                  // Get API data
+                  // Get API data.
                   final categoryList = snapshot.data ?? [];
 
-                  // Empty state
+                  // Empty state.
                   if (categoryList.isEmpty) {
                     return const Center(
                       child: Text('No categories found.'),
                     );
                   }
 
-                  // Display categories
+                  // Display categories.
                   return GridView.builder(
                     itemCount: categoryList.length,
                     gridDelegate:
