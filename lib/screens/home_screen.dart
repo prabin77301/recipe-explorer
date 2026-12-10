@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:recipe_explorer/models/category.dart';
 import 'package:recipe_explorer/services/meal_service.dart';
@@ -22,21 +23,19 @@ class _HomeScreenState extends State<HomeScreen> {
     categories = mealService.getCategories();
   }
 
-  // Reload categories if the API request fails.
   void reloadCategories() {
     setState(() {
       categories = mealService.getCategories();
     });
   }
 
-  // Fetch a random recipe and open its detail page.
   Future<void> openRandomMeal() async {
     try {
       final meal = await mealService.getRandomMeal();
 
       if (!mounted) return;
 
-      Navigator.push(
+      await Navigator.push(
         context,
         MaterialPageRoute(
           builder: (context) => MealDetailScreen(mealId: meal.id),
@@ -89,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 24),
 
-            // Random Meal bonus feature.
+            // Random Meal button.
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
@@ -105,6 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
             const SizedBox(height: 24),
+
             const Text(
               'Food Categories',
               style: TextStyle(
@@ -112,13 +112,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 fontWeight: FontWeight.bold,
               ),
             ),
+
             const SizedBox(height: 16),
+
             Expanded(
               child: FutureBuilder<List<Category>>(
                 future: categories,
                 builder: (context, snapshot) {
                   // Loading state.
-                  if (snapshot.connectionState == ConnectionState.waiting) {
+                  if (snapshot.connectionState ==
+                      ConnectionState.waiting) {
                     return const Center(
                       child: CircularProgressIndicator(
                         color: Colors.orange,
@@ -160,7 +163,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     );
                   }
 
-                  // Get API data.
                   final categoryList = snapshot.data ?? [];
 
                   // Empty state.
@@ -198,7 +200,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             );
                           },
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            crossAxisAlignment:
+                                CrossAxisAlignment.stretch,
                             children: [
                               Expanded(
                                 child: Image.network(
@@ -211,10 +214,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                     }
 
                                     return const Center(
-                                      child: CircularProgressIndicator(),
+                                      child:
+                                          CircularProgressIndicator(),
                                     );
                                   },
-                                  errorBuilder: (context, error, stackTrace) {
+                                  errorBuilder:
+                                      (context, error, stackTrace) {
                                     return const Center(
                                       child: Icon(
                                         Icons.restaurant,

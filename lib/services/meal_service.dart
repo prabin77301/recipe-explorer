@@ -7,11 +7,11 @@ import 'package:recipe_explorer/models/category.dart';
 import 'package:recipe_explorer/models/meal.dart';
 
 class MealService {
-  // Base URL of TheMealDB API
+  // Base URL of TheMealDB API.
   final String baseUrl =
       'https://www.themealdb.com/api/json/v1/1';
 
-  // 1. Fetch all food categories
+  // 1. Fetch all food categories.
   Future<List<Category>> getCategories() async {
     final url = Uri.parse('$baseUrl/categories.php');
 
@@ -30,7 +30,7 @@ class MealService {
     }
   }
 
-  // 2. Fetch meals belonging to a selected category
+  // 2. Fetch meals belonging to a selected category.
   Future<List<Meal>> getMealsByCategory(String category) async {
     final url = Uri.parse(
       '$baseUrl/filter.php?c=${Uri.encodeComponent(category)}',
@@ -51,7 +51,7 @@ class MealService {
     }
   }
 
-  // 3. Fetch full details of one recipe
+  // 3. Fetch full details of one recipe.
   Future<Meal> getMealDetails(String mealId) async {
     final url = Uri.parse(
       '$baseUrl/lookup.php?i=${Uri.encodeComponent(mealId)}',
@@ -73,7 +73,8 @@ class MealService {
       throw Exception('Failed to load recipe details');
     }
   }
-  // 4. Fetch one random recipe
+
+  // 4. Fetch one random recipe.
   Future<Meal> getRandomMeal() async {
     final url = Uri.parse('$baseUrl/random.php');
 
@@ -81,6 +82,7 @@ class MealService {
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
+
       final mealsJson = data['meals'];
 
       if (mealsJson == null || mealsJson.isEmpty) {
@@ -93,7 +95,7 @@ class MealService {
     }
   }
 
-  // 5. Search recipes by name
+  // 5. Search recipes by name.
   Future<List<Meal>> searchMeals(String query) async {
     final url = Uri.parse(
       '$baseUrl/search.php?s=${Uri.encodeComponent(query)}',
