@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
       title: 'Recipe Explorer',
       theme: ThemeData(
         primarySwatch: Colors.orange,
-        scaffoldBackgroundColor: Colors.white,
+        scaffoldBackgroundColor: Colors.grey.shade100,
       ),
       home: const MainNavigationScreen(),
     );
