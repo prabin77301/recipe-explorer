@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:recipe_explorer/models/meal.dart';
 import 'package:recipe_explorer/services/meal_service.dart';
@@ -14,17 +16,41 @@ class _SearchScreenState extends State<SearchScreen> {
   final MealService mealService = MealService();
   final TextEditingController searchController = TextEditingController();
 
+  static const int minQueryLength = 3;
+
   List<Meal> searchResults = [];
 
   bool isLoading = false;
   bool hasSearched = false;
+  bool queryTooShort = false;
   String? errorMessage;
+  Timer? debounce;
+
+  void onQueryChanged(String query) {
+    debounce?.cancel();
+
+    // Short queries never hit the network, so show the hint immediately.
+    if (query.trim().length < minQueryLength) {
+      searchRecipes(query);
+      return;
+    }
+
+    debounce = Timer(
+      const Duration(milliseconds: 400),
+      () => searchRecipes(query),
+    );
+  }
 
   Future<void> searchRecipes(String query) async {
-    if (query.trim().isEmpty) {
+    debounce?.cancel();
+    final trimmed = query.trim();
+
+    if (trimmed.length < minQueryLength) {
       setState(() {
         searchResults = [];
         hasSearched = false;
+        isLoading = false;
+        queryTooShort = trimmed.isNotEmpty;
         errorMessage = null;
       });
       return;
@@ -33,20 +59,22 @@ class _SearchScreenState extends State<SearchScreen> {
     setState(() {
       isLoading = true;
       hasSearched = true;
+      queryTooShort = false;
       errorMessage = null;
     });
 
     try {
-      final results = await mealService.searchMeals(query.trim());
+      final results = await mealService.searchMeals(trimmed);
 
-      if (!mounted) return;
+      // Ignore results for a query the user has already changed.
+      if (!mounted || searchController.text.trim() != trimmed) return;
 
       setState(() {
         searchResults = results;
         isLoading = false;
       });
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted || searchController.text.trim() != trimmed) return;
 
       setState(() {
         isLoading = false;
@@ -57,6 +85,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   void dispose() {
+    debounce?.cancel();
     searchController.dispose();
     super.dispose();
   }
@@ -75,6 +104,7 @@ class _SearchScreenState extends State<SearchScreen> {
             padding: const EdgeInsets.all(16),
             child: TextField(
               controller: searchController,
+              onChanged: onQueryChanged,
               onSubmitted: searchRecipes,
               decoration: InputDecoration(
                 hintText: 'Search for a recipe...',
@@ -125,6 +155,12 @@ class _SearchScreenState extends State<SearchScreen> {
                         ),
                       ],
                     ),
+                  );
+                }
+
+                if (queryTooShort) {
+                  return const Center(
+                    child: Text('Type at least 3 letters'),
                   );
                 }
 
