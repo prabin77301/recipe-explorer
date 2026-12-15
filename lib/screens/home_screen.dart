@@ -59,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Recipe Explorer',
+          'Food choice',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.orange,
@@ -96,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 icon: const Icon(Icons.shuffle),
                 label: const Text('Random Meal'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
+                  backgroundColor: const Color.fromARGB(255, 4, 255, 0),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),

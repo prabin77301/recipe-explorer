@@ -1,6 +1,6 @@
 {
-    "name": "recipe_explorer",
-    "short_name": "recipe_explorer",
+    "name": "Food choice",
+    "short_name": "Food choice",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

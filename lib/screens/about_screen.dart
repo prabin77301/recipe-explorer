@@ -8,7 +8,7 @@ class AboutScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('About Recipe Explorer'),
+        title: const Text('About Food choice'),
         backgroundColor: Colors.orange,
         foregroundColor: Colors.white,
       ),
@@ -30,7 +30,7 @@ class AboutScreen extends StatelessWidget {
               const SizedBox(height: 20),
 
               const Text(
-                'Recipe Explorer',
+                'Food choice',
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
